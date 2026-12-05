@@ -54,6 +54,21 @@ No.
 "Who has access: Anyone" means anyone with the URL can send a request to the script. It
 does not give anyone access to the sheet, and without the token every request is refused.
 
+## Email alerts
+
+Each new row also sends you a plain-text email from your own Gmail: the address that signed
+up, the form, the page, where they came from, the country, and a link to the sheet. Replying
+to the alert writes straight to the person who signed up.
+
+- It goes to the Google account that owns the script. To send it somewhere else, add a
+  Script Property `NOTIFY_EMAIL` with that address.
+- To turn alerts off, change `SEND_ALERTS` to `false` at the top of `Code.gs` and deploy a new
+  version.
+- If an alert fails (for example, Google's daily limit on emails sent by scripts), the signup
+  is still saved and the visitor still gets the download.
+- The first deploy with alerts asks you to authorize again, because the script now sends
+  email as you.
+
 ## Changing the script later
 
 After editing `Code.gs`, use Deploy > Manage deployments > edit (pencil) > Version: New
