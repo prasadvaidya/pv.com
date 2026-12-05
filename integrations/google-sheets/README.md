@@ -66,8 +66,10 @@ to the alert writes straight to the person who signed up.
   version.
 - If an alert fails (for example, Google's daily limit on emails sent by scripts), the signup
   is still saved and the visitor still gets the download.
-- The first deploy with alerts asks you to authorize again, because the script now sends
-  email as you.
+- To turn alerts on (or check them), choose `testAlert` in the Apps Script editor's function
+  menu and click **Run**. Google asks you to allow the script to send email as you, then a
+  test alert arrives. It doesn't touch the sheet. Don't run `doPost` from the editor: it only
+  works when the website calls it.
 
 ## Changing the script later
 

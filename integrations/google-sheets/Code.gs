@@ -99,6 +99,15 @@ function notify_(fields, book) {
   }
 }
 
+// Run once from the Apps Script editor (choose testAlert, click Run). Google asks you to
+// allow the script to send email as you, then a test alert arrives. The sheet is untouched.
+function testAlert() {
+  notify_(
+    { email: "test@example.com", funnel: "Test alert", source: "/", country: "test" },
+    SpreadsheetApp.getActiveSpreadsheet()
+  );
+}
+
 function doGet() {
   return reply_(false, "POST only");
 }
