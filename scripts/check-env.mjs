@@ -1,8 +1,9 @@
 // Fails a production build when a PUBLIC_ variable the site depends on is missing.
 //
 // Astro inlines PUBLIC_ variables at build time, so a missing one never throws -- the
-// build succeeds and quietly ships a degraded page: waitlist buttons render disabled
-// and the analytics snippets are omitted entirely. Cloudflare Pages builds the site
+// build succeeds and quietly ships a degraded page: the analytics snippets are omitted
+// entirely. (Signup secrets are runtime secrets for functions/api/subscribe.js, not
+// PUBLIC_ build variables, so they are not checked here.) Cloudflare Pages builds the site
 // that visitors actually get, so this check belongs in the build itself; a CI step
 // can only vouch for a build that CI deploys.
 
@@ -13,7 +14,6 @@ const PRODUCTION_BRANCH = "main";
 
 // Absent -> the site silently loses functionality.
 const REQUIRED = [
-  ["PUBLIC_WEB3FORMS_ACCESS_KEY", "waitlist submit buttons render disabled"],
   ["PUBLIC_GA_MEASUREMENT_ID", "Google Analytics snippet is omitted"],
   ["PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN", "Cloudflare Web Analytics beacon is omitted"]
 ];

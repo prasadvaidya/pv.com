@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers.
+# Downloads sit behind an email signup. Keep the files out of search results so
+# the post, not the PDF, is what ranks.
+/downloads/*
+  X-Robots-Tag: noindex

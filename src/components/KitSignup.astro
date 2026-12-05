@@ -1,0 +1,66 @@
+---
+// Email signup for the first customers kit (interview script PDF + tracker spreadsheet).
+// Posts to the site's own /api/subscribe function (saved to a private Google Sheet), then
+// sends the reader to a noindex download page.
+import WaitlistForm from "./WaitlistForm.astro";
+import { absoluteUrl } from "../utils/site";
+
+interface Props {
+  /** Page path the signup came from, recorded with each registration. */
+  source?: string;
+}
+
+const { source = Astro.url.pathname } = Astro.props;
+---
+
+<aside class="kit" id="first-customers-kit" aria-labelledby="first-customers-kit-heading">
+  <p class="eyebrow">Free download</p>
+  <h2 id="first-customers-kit-heading">Get the first customers kit</h2>
+  <p class="copy">
+    The interview script from this post, with follow-up questions and what to listen for in each
+    answer. Plus a tracker that shows which source turns into paying customers.
+  </p>
+  <WaitlistForm
+    action="/api/subscribe"
+    buttonLabel="Send me the kit"
+    incentive="Free. The download page opens as soon as you sign up."
+    productId="first-customers-kit"
+    funnelName="First customers kit"
+    source={source}
+    redirectUrl={absoluteUrl("/downloads/first-customers-kit/thanks/")}
+    inputId="kit-email"
+    ctaLocation="article_kit"
+  />
+</aside>
+
+<style>
+  .kit {
+    max-width: 38rem;
+    margin: 2.5rem 0 1.5rem;
+    padding: 1.4rem 1.4rem 1.2rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .copy {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+</style>
