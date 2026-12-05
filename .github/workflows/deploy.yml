@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Build and verify
 
 on:
   push:
@@ -13,7 +13,6 @@ jobs:
     environment: website
     permissions:
       contents: read
-      deployments: write
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
@@ -50,9 +49,3 @@ jobs:
 
       - name: Build website
         run: npm run build
-
-      - name: Deploy to Cloudflare Pages
-        run: npx wrangler pages deploy ./dist --project-name=prasad-personal-website --branch=${{ github.ref_name }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
