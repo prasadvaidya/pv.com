@@ -25,11 +25,13 @@ Use-case pages can live beneath a core product URL. Place the MDX file in a fold
 
 The core page automatically links to its use cases, use-case pages link to their siblings and parent, and only the core product appears in the `/products/` index. Every waitlist form submits its full page path through the `source` field so registrations can be compared by audience and intent.
 
-### Waitlist form connection
+### Signup form connection
 
-Waitlist forms submit to Web3Forms. Set `PUBLIC_WEB3FORMS_ACCESS_KEY` locally and in the hosting environment; Web3Forms access keys are designed to be included in public HTML forms. Until the key is present, the submit button remains safely disabled.
+Waitlist forms and the first customers kit signup post to `/api/subscribe`, a Cloudflare Pages Function in `functions/api/subscribe.js`. It checks the email, drops bots through the honeypot field, and appends one row per signup to a private Google Sheet through an Apps Script web app. The sheet is never exposed: the script can only add rows, its URL is a Cloudflare secret, and it refuses requests without a shared token. One-time setup, including the two Cloudflare secrets `SIGNUP_WEBHOOK_URL` and `SIGNUP_WEBHOOK_TOKEN`: [integrations/google-sheets/README.md](integrations/google-sheets/README.md).
 
-Every registration sends the stable `product` identifier, human-readable `funnel` name, exact `source` route, `cta_location`, full `landing_page`, browser `referrer`, and the five standard UTM fields. This makes the core, work-continuity, creative-continuity, and evening-reset funnels directly comparable in Web3Forms exports.
+Every registration records the stable `product` identifier, human-readable `funnel` name, exact `source` route, `cta_location`, full `landing_page`, browser `referrer`, the five standard UTM fields, and the visitor's country. This makes the core, work-continuity, creative-continuity, evening-reset and kit funnels directly comparable in the sheet.
+
+`npm run dev` doesn't run Cloudflare Functions. To test a form locally, put the two secrets in `.dev.vars`, then run `npm run build` and `npx wrangler pages dev dist`.
 
 ### SEO checklist before publishing
 
@@ -39,4 +41,4 @@ Every registration sends the stable `product` identifier, human-readable `funnel
 - Replace every placeholder FAQ with real buying or adoption questions.
 - Add only verifiable proof and remove the `proof` entries when evidence is not available.
 - Add a 1200 × 630 social image through `ogImage` when the product has its own visual identity.
-- Set `draft: false`, run the production build, and test the form endpoint before sharing the URL.
+- Set `draft: false`, run the production build, and test the form endpoint before sharing the URL (a test signup should appear as a row in the sheet).

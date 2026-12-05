@@ -178,6 +178,35 @@ const enginesScene = `
     )
     .join("")}`;
 
+// First 10 customers (filled) -> ask why -> the next 40 (a few already won). Centred on
+// (900, 320) like the other scenes so the article crops stay framed.
+const customersScene = `
+  <ellipse cx="760" cy="320" rx="104" ry="100" fill="${WARM}" opacity="0.55"/>
+  <ellipse cx="1030" cy="320" rx="128" ry="112" fill="${COOL}" opacity="0.6"/>
+  <text x="760" y="262" text-anchor="middle" fill="${INK}" font-family="${FONT}" font-size="26" font-weight="800">10</text>
+  ${[0, 1, 2, 3, 4]
+    .flatMap((col) =>
+      [0, 1].map(
+        (row) => `<circle cx="${712 + col * 24}" cy="${304 + row * 32}" r="8.5" fill="${BLUE}"/>`
+      )
+    )
+    .join("")}
+  <path d="M 828 320 C 850 320, 856 320, 872 320" fill="none" stroke="${BLUE}" stroke-width="2.5"/>
+  <circle cx="888" cy="320" r="16" fill="${BG}" stroke="${BLUE}" stroke-width="2.5"/>
+  <text x="888" y="327" text-anchor="middle" fill="${BLUE}" font-family="${FONT}" font-size="19" font-weight="800">?</text>
+  <path d="M 904 320 C 918 320, 924 320, 938 320" fill="none" stroke="${BLUE}" stroke-width="2.5"
+        stroke-dasharray="5 6"/>
+  <path d="M 932 313 L 940 320 L 932 327" fill="none" stroke="${BLUE}" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1030" y="248" text-anchor="middle" fill="${INK}" font-family="${FONT}" font-size="26" font-weight="800">40</text>
+  ${Array.from({ length: 40 }, (_, i) => {
+    const col = i % 8;
+    const row = Math.floor(i / 8);
+    const won = i < 6;
+    return `<circle cx="${953 + col * 22}" cy="${276 + row * 22}" r="6.5" fill="${won ? BLUE : CARD}"
+            stroke="${won ? BLUE : LINE}" stroke-width="1.8"/>`;
+  }).join("")}`;
+
 const cards = [
   {
     slug: "mental-offloading",
@@ -219,6 +248,15 @@ const cards = [
     size: 56,
     gap: 66,
     scene: enginesScene
+  },
+  {
+    slug: "how-to-get-first-saas-customers",
+    file: "how-to-get-first-saas-customers.png",
+    eyebrow: "FIRST CUSTOMERS",
+    lines: ["Your first 10", "customers, and", "the next 40."],
+    size: 58,
+    gap: 72,
+    scene: customersScene
   }
 ];
 

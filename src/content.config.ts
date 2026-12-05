@@ -124,7 +124,7 @@ const products = defineCollection({
         .optional(),
       waitlist: z
         .object({
-          formAction: z.string().url(),
+          formAction: z.string().default("/api/subscribe"),
           buttonLabel: z.string().default("Join the waitlist"),
           incentive: z.string(),
           redirectUrl: z.string().url().optional()

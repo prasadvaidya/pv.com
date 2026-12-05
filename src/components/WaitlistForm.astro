@@ -1,6 +1,4 @@
 ---
-import { forms } from "../utils/site";
-
 interface Props {
   action: string;
   buttonLabel: string;
@@ -10,6 +8,9 @@ interface Props {
   source: string;
   redirectUrl?: string;
   compact?: boolean;
+  /** Overrides for non-waitlist uses, such as a download signup. Defaults keep waitlist behaviour. */
+  inputId?: string;
+  ctaLocation?: string;
 }
 
 const {
@@ -20,20 +21,19 @@ const {
   funnelName,
   source,
   redirectUrl,
-  compact = false
+  compact = false,
+  inputId = `waitlist-email-${compact ? "compact" : "hero"}`,
+  ctaLocation = compact ? "final" : "hero"
 } = Astro.props;
-const inputId = `waitlist-email-${compact ? "compact" : "hero"}`;
-const ctaLocation = compact ? "final" : "hero";
-const isConfigured = Boolean(forms.web3FormsAccessKey);
+// Forms post to functions/api/subscribe.js, which saves each signup to a private Google
+// Sheet (setup: integrations/google-sheets/README.md).
 ---
 
 <form class:list={["waitlist-form", { compact }]} action={action} method="post">
-  <input type="hidden" name="access_key" value={forms.web3FormsAccessKey} />
   <input type="hidden" name="product" value={productId} />
   <input type="hidden" name="funnel" value={funnelName} />
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="cta_location" value={ctaLocation} />
-  <input type="hidden" name="subject" value={`Waitlist signup: ${funnelName}`} />
   <input type="hidden" name="landing_page" value="" />
   <input type="hidden" name="referrer" value="" />
   <input type="hidden" name="utm_source" value="" />
@@ -55,12 +55,10 @@ const isConfigured = Boolean(forms.web3FormsAccessKey);
       aria-describedby={`${inputId}-note`}
       required
     />
-    <button type="submit" disabled={!isConfigured}>
-      {isConfigured ? buttonLabel : "Waitlist opening soon"}
-    </button>
+    <button type="submit">{buttonLabel}</button>
   </div>
   <p id={`${inputId}-note`} class="form-note">
-    <span>{isConfigured ? incentive : "The registration connection is being configured."}</span>
+    <span>{incentive}</span>
   </p>
 </form>
 
@@ -114,7 +112,9 @@ const isConfigured = Boolean(forms.web3FormsAccessKey);
     border: 1px solid var(--accent);
     border-radius: 7px;
     background: var(--accent);
-    color: #fff;
+    /* The page background reads well on the accent in both themes. White on the
+       light dark-mode accent (#8fb0f0) is too faint to read. */
+    color: var(--background);
     cursor: pointer;
     font-weight: 600;
     padding: 0.78rem 1rem;
