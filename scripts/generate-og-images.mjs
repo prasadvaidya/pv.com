@@ -207,6 +207,42 @@ const customersScene = `
             stroke="${won ? BLUE : LINE}" stroke-width="1.8"/>`;
   }).join("")}`;
 
+// Head-and-shoulders profile facing left, drawn in its own units and placed with a transform.
+const HEAD_PATH = `M 520 900 C 525 830, 520 775, 460 740 C 390 715, 345 680, 345 620
+  C 348 575, 385 540, 395 480 C 440 330, 420 110, 250 50 C 140 15, 55 70, 45 170
+  C 40 215, 45 240, 38 262 C 25 295, -2 322, -18 342 C -25 353, 0 364, 22 366
+  C 20 378, 8 388, 12 398 C 14 408, 22 412, 18 422 C 14 432, 20 440, 26 446
+  C 30 462, 26 478, 38 494 C 55 520, 110 528, 150 524 C 158 560, 165 600, 168 640
+  C 170 700, 80 730, -20 760 C -120 790, -150 840, -150 900 Z`;
+
+const BRAIN_NODES = [
+  [235, 205], [130, 150], [185, 108], [262, 95], [332, 130], [372, 200],
+  [330, 268], [250, 292], [160, 262], [108, 212], [200, 168], [300, 205]
+];
+const BRAIN_EDGES = [
+  [0, 10], [0, 11], [0, 7], [0, 8], [0, 3], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6],
+  [6, 7], [7, 8], [8, 9], [9, 1], [10, 1], [11, 4], [11, 6], [10, 2]
+];
+
+const tiltedCard = (x, y, angle, s) =>
+  `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s}) translate(-60 -48)">${noteCard(0, 0, 120, 96, 2)}</g>`;
+
+const secondBrainScene = `
+  <ellipse cx="1045" cy="300" rx="150" ry="150" fill="${WARM}" opacity="0.65"/>
+  <path d="M 742 468 C 752 360, 860 250, 988 250" fill="none" stroke="${BLUE}" stroke-width="2.5"
+        stroke-dasharray="5 7"/>
+  ${tiltedCard(742, 440, -7, 1)}
+  ${tiltedCard(842, 318, 6, 0.78)}
+  ${tiltedCard(918, 252, -4, 0.58)}
+  <g transform="translate(965 150) scale(0.42)">
+    <path d="${HEAD_PATH}" fill="${INK}"/>
+    <path d="M 55 238 C 110 230, 170 215, 235 205" fill="none" stroke="#9bbcff" stroke-width="5"
+          stroke-dasharray="12 14"/>
+    ${BRAIN_EDGES.map(([a, b]) => `<line x1="${BRAIN_NODES[a][0]}" y1="${BRAIN_NODES[a][1]}" x2="${BRAIN_NODES[b][0]}" y2="${BRAIN_NODES[b][1]}" stroke="#6f93e8" stroke-width="4"/>`).join("")}
+    <circle cx="235" cy="205" r="40" fill="#9bbcff" opacity="0.18"/>
+    ${BRAIN_NODES.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 0 ? 20 : 12}" fill="${i % 5 === 3 ? "#f2c27b" : "#9bbcff"}"/>`).join("")}
+  </g>`;
+
 const cards = [
   {
     slug: "mental-offloading",
@@ -257,6 +293,13 @@ const cards = [
     size: 58,
     gap: 72,
     scene: customersScene
+  },
+  {
+    slug: "why-your-second-brain-isnt-working",
+    file: "why-your-second-brain-isnt-working.png",
+    eyebrow: "SECOND BRAINS",
+    lines: ["Your second", "brain is just", "a wiki."],
+    scene: secondBrainScene
   }
 ];
 
