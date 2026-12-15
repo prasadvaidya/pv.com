@@ -1,0 +1,179 @@
+---
+title: "Is Crypto Quantum Safe? Why the Internet's Fix Won't Work for Crypto"
+description: "Big tech is replacing the internet's encryption before quantum computers can break it. Crypto uses the same maths, but nobody can change its locks for you."
+pubDate: 2026-12-15
+category: "Technology"
+tags:
+  - "is crypto quantum safe"
+  - "is bitcoin quantum safe"
+  - "quantum computing bitcoin"
+  - "quantum threat to bitcoin"
+  - "post-quantum cryptography"
+  - "harvest now decrypt later"
+  - "BIP-360"
+  - "product upgrades"
+readingTime: "9 min read"
+audience: "People who hold crypto or follow tech news, and founders who ship products that need users to act on upgrades"
+problem: "Crypto wallets use encryption that quantum computers could break, and unlike the internet, nobody can upgrade it for the holder"
+ogImage: "/og/is-crypto-quantum-safe.png"
+ogImageAlt: "The internet changes its locks. Crypto waits for you."
+articleImages:
+  - "/article/is-crypto-quantum-safe-1x1.png"
+  - "/article/is-crypto-quantum-safe-4x3.png"
+  - "/article/is-crypto-quantum-safe-16x9.png"
+faqs:
+  - question: "Is Bitcoin quantum safe?"
+    answer: "Not against a large enough quantum computer. Such a machine could work out a wallet's private key from its public key. Nobody has one today, and Bitcoin's fixes are still drafts."
+  - question: "Can quantum computers break Bitcoin mining?"
+    answer: "Mostly not. Mining uses a kind of maths that quantum computers only speed up a little, and today's mining chips are extremely fast and specialised. The weak spot is the lock on a wallet."
+  - question: "When will quantum computers be able to break Bitcoin?"
+    answer: "Nobody knows. A March 2026 paper from Google Quantum AI estimated that fewer than half a million physical qubits could break the key Bitcoin uses, in minutes. One of its co-authors put the chance of such a machine existing by 2032 at about one in ten."
+  - question: "What does \"harvest now, decrypt later\" mean?"
+    answer: "Someone records encrypted data today, keeps it, and decrypts it once a quantum computer can. For the internet it's a risk. For crypto, the public keys are already on a public blockchain that never gets deleted."
+  - question: "Are coins on an exchange safe from quantum attacks?"
+    answer: "That depends on the exchange's plan. Glassnode estimated that about 1.8 million BTC of the coins with visible public keys sit in exchange addresses. Ask your exchange for a written answer about its quantum plan."
+  - question: "What is BIP-360?"
+    answer: "A draft Bitcoin improvement proposal, merged into the list of proposals in February 2026. It adds an address type that keeps the public key off the blockchain until you spend. It doesn't add quantum-proof signatures, so it's a first step, not the fix."
+  - question: "Should I sell my crypto because of quantum computing?"
+    answer: "This isn't financial advice. Nobody has a machine that can break crypto wallets today. A better first step is to find out how exposed you are: whether your addresses have ever sent coins, what type they are, and what your exchange and your chain plan to do."
+draft: false
+---
+
+Is crypto quantum safe? Not yet, and the reason is more interesting than the maths.
+
+The locks on most crypto wallets, Bitcoin's included, are built on the same kind of maths that big tech is now replacing across the internet, because a large enough quantum computer could one day break it. The difference is who changes the locks. On the internet, the companies that run it do it for you. In crypto, nobody can do it for you.
+
+Nobody has that quantum computer today. But the internet has already started moving, and in crypto the conversation hasn't reached most of the people holding coins. This post covers why, how much is exposed, what's being done, and five questions worth answering if you hold any.
+
+This isn't financial advice, and I'm not suggesting anyone buy or sell anything.
+
+**Key takeaways**
+
+- Quantum computers threaten the lock on a crypto wallet, not Bitcoin mining.
+- The internet can swap its encryption from the top. Crypto needs every holder to move their own coins.
+- Glassnode estimated in October 2026 that about 6.26 million BTC, roughly 31% of all Bitcoin, sit behind public keys that are already visible. Exposed doesn't mean about to be stolen. It means first in line.
+- The fixes so far are drafts (BIP-360 and BIP-361), and the conversation is a long way from the people holding the coins.
+
+## What the internet is doing about quantum computers
+
+Most security online rests on a few maths problems that ordinary computers can't solve in any useful time. In the 1990s it was shown that a big enough quantum computer could solve them. For a long time that machine was so big it stayed a thought experiment.
+
+Then the estimates started falling, and the worry got a name: harvest now, decrypt later. Someone records your encrypted traffic today, keeps it, and reads it in ten years when the machine exists.
+
+The internet started moving early. Chrome and Cloudflare already use post-quantum protection by default for a lot of web traffic. The US government has told federal agencies to move their most sensitive systems by the end of 2030. Google, Microsoft and Cloudflare are aiming for 2029.
+
+In December 2026 there was a scare. On December 1st, Anthropic published research on a theoretical attack against the new post-quantum standards themselves. Anthropic says it's no practical threat as they're used today, and reviewers say it would need absurd amounts of computing. A day later, eight of the biggest tech companies, including Google, Apple, Microsoft, Amazon and Cloudflare, put out a two-sentence statement together. It backs a faster move to encryption that quantum computers can't break.
+
+Your browser padlock, your bank login, your messages. All of them are getting new locks, and most people will never notice. When the internet gets a scare, the companies that run it can swap the maths out underneath everyone.
+
+Crypto can't do that.
+
+## Does quantum computing break Bitcoin mining?
+
+Mostly, no. When people hear "quantum breaks Bitcoin", they picture a quantum machine out-mining everyone and taking over the network. That's mostly the wrong worry.
+
+Mining uses a kind of maths that quantum computers only get a small speed-up on, and today's mining chips are extremely fast and specialised. Most of the analysis I've read says mining isn't the weak spot.
+
+## The real risk: the lock on your wallet
+
+Every crypto wallet has two keys. A private key, which is your secret, and a public key, which anyone can see. When you send coins, you sign with the private key, and everyone checks the signature against the public key.
+
+Today you can't work backwards from the public key to the private key. A big enough quantum computer can. Once someone has your private key, the network can't tell them apart from you. They sign, the coins move, and there's no bank to call and nothing to reverse.
+
+## How close is a quantum computer that could break Bitcoin?
+
+Nobody knows exactly. On the maths, the question is settled. The open question is when.
+
+In March 2026, Google Quantum AI published a paper on exactly this, written with researchers from Stanford, UC Berkeley and the Ethereum Foundation. Their estimate is that the key Bitcoin uses could be broken with fewer than half a million physical qubits, in minutes. That's roughly a twentieth of what earlier estimates said. Google kept the attack itself private.
+
+Nobody has that machine today. One of the paper's co-authors put the chance of it existing by 2032 at about one in ten. That's not a prediction. It's also not science fiction anymore.
+
+## Why crypto can't fix it the way the internet does
+
+If the internet can swap its locks, why can't crypto do the same? Three reasons.
+
+**There's no head office.** When HTTPS needs fixing, a browser updates, a network flips a switch, and billions of people are covered. Bitcoin needs rough agreement from developers, miners, exchanges and users before anything changes. That takes years.
+
+**Even after the fix exists, you have to use it.** Every holder has to move their coins to a new kind of address, themselves. Nobody can do it for you. There's no silent update for a wallet.
+
+**The harvest already happened.** For the internet, "harvest now, decrypt later" is a risk. For crypto, it's already done. A blockchain is a public record that never gets deleted. Every public key that's ever been put on it is still there, in the open, waiting for the machine. Nobody had to record anything.
+
+Then there are the coins whose owners will never move them. Lost keys. Owners who have passed away. Wallets nobody has touched in fifteen years. Those coins can't migrate, because there's nobody left to migrate them.
+
+## How much Bitcoin is exposed to quantum computers?
+
+It depends on when your public key became visible. In the oldest kind of Bitcoin address, the key is on the blockchain from day one. In most others, it shows up the first time you spend. If you've reused an address, your key is already public.
+
+Glassnode, which tracks Bitcoin's blockchain, estimated in October 2026 that about 6.26 million BTC sit behind public keys that are already visible. That's about 31% of all Bitcoin.
+
+About 1.7 million BTC of that sit in the oldest address type. A large share of those are widely believed to be the early coins of Bitcoin's anonymous creator.
+
+About 1.8 million BTC of the exposed coins sit in exchange addresses. So "my coins are on an exchange" doesn't get you out of this. It means the exchange's plan is the one that matters, not yours.
+
+Glassnode is careful to say that exposed doesn't mean about to be stolen. It means first in line.
+
+There's also a risk for careful people. When you send a transaction, it waits a few minutes in public before it's confirmed, and your public key is visible in that window. The Google paper says a fast enough machine could find the key in those minutes and race your transaction with its own.
+
+## What's being done: BIP-360 and BIP-361
+
+People are working on this, and it's fair to say so.
+
+In February 2026, a proposal called BIP-360 was merged into Bitcoin's list of improvement proposals. It's a draft, not live, and a lot of coverage gets it wrong. It adds a new address type that keeps your public key off the blockchain until you spend. It doesn't swap in quantum-proof signatures. It closes one gap. It's a first step, not the fix.
+
+A second draft, BIP-361, goes further. After a migration period, it would freeze the coins that never moved, so a quantum attacker can't take them. That includes those early coins.
+
+A system whose whole promise is "nobody can touch your coins" is being asked to consider touching some coins. Even one of its authors has said it isn't ready to be adopted.
+
+Ethereum has its own work going, and the Ethereum Foundation co-wrote the Google paper. If you hold a smaller coin, check whether there's a plan at all.
+
+The work is happening. Mostly in drafts, mostly among developers, and a long way from the people holding the coins.
+
+## Why so few people are talking about it
+
+Nobody has announced a reason, so this part is my read, not a fact.
+
+The debate is in the wrong room. Bitcoin developers have argued about this for a while, but the average holder doesn't read developer mailing lists. With HTTPS, nobody needed to tell you anything. With crypto, you're the one who has to act.
+
+The fix forces a choice nobody wants to make out loud: freeze millions of coins, or let an attacker take them.
+
+Raising a risk can move the price. In crypto, it often gets called spreading fear, and "it's decades away" is a comfortable sentence when you hold a lot. BlackRock did list quantum computing as a risk in a filing for its Bitcoin fund in 2025. Analysts called that routine. Maybe it is. But the big money wrote it down.
+
+The mining myth gives a false all-clear. Someone says quantum breaks Bitcoin, someone else says quantum barely helps mining, and everyone walks away relieved. They knocked down the wrong worry.
+
+And there's no clock you can feel. With HTTPS, the damage could be happening now, because traffic is being recorded now. With crypto, nothing happens until the day the machine exists. Then it happens fast, and it can't be undone. Migration takes years, so starting on the day you need to be finished means you're already late.
+
+## Five questions to ask if you hold crypto
+
+Nobody has the machine yet, and this isn't a reason to panic or sell. But these are worth an answer, for yourself or for someone in your family who holds coins.
+
+1. **Has this address ever sent coins?** If it has, its public key is already out there.
+2. **Is it an old address type?** The oldest kind shows the key from day one.
+3. **If my coins are on an exchange, what's the exchange's quantum plan?** Ask for a written answer, not a social media post.
+4. **Does the chain I hold have a public migration plan?** Bitcoin and Ethereum have work in progress. Check the smaller ones.
+5. **When quantum-safe addresses go live, will I move early or late?** Decide that now, while it's boring.
+
+The first four tell you how exposed you are. The fifth decides whether it matters.
+
+## Who carries the upgrade: a lesson for product builders
+
+Step away from crypto for a moment and this is a product story. The internet's quantum fix works because users don't have to do anything. The browser and the network ship it, and people get the new lock without knowing there was an old one.
+
+Crypto made a different choice on purpose. Control sits with the holder, and that's the point of it. The same choice means every security upgrade becomes a migration that each user has to run.
+
+Plenty of ordinary products have a smaller version of this problem. An app version people never update. An API version customers never move off. A setting that only protects the users who turn it on. If a fix needs every user to act, it isn't a fix yet. It's a migration, and a migration needs three things:
+
+- **A decision about who carries it.** If you can ship the change without the user, do. If you can't, say so early and plainly.
+- **A path built while it's boring.** The easiest time to move people is before there's a deadline.
+- **A plan for the people who never show up.** Every product has its version of the lost keys: dormant accounts, abandoned integrations, users who left. Decide what happens to them before you have to.
+
+When someone else can carry the upgrade, a scare like this one ends in a two-sentence statement. When nobody can, it ends in a debate about whose coins to freeze.
+
+---
+
+The internet's fix is out of sight, and that's why it works. Someone else carries it.
+
+Crypto's risk is out of sight too. There, nobody else carries it.
+
+The internet gets fixed from the top. Crypto only gets fixed if you move.
+
+Building something where a fix needs every user to act? [Get in touch](/about/#connect).
