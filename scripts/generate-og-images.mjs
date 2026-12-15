@@ -243,6 +243,39 @@ const secondBrainScene = `
     ${BRAIN_NODES.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 0 ? 20 : 12}" fill="${i % 5 === 3 ? "#f2c27b" : "#9bbcff"}"/>`).join("")}
   </g>`;
 
+// Two padlocks: the internet's lock is swapped for you (blue, refresh badge); crypto's lock waits
+// for its holder (outline, dashed arrow from a person). Centred on (900, 320) like the other scenes.
+const padlock = (cx, cy, filled) => `
+  <path d="M ${cx - 30} ${cy - 18} L ${cx - 30} ${cy - 46} A 30 30 0 0 1 ${cx + 30} ${cy - 46} L ${cx + 30} ${cy - 18}"
+        fill="none" stroke="${filled ? BLUE : INK}" stroke-width="11" stroke-linecap="round"/>
+  <rect x="${cx - 52}" y="${cy - 22}" width="104" height="84" rx="14"
+        fill="${filled ? BLUE : CARD}" stroke="${filled ? BLUE : INK}" stroke-width="3"/>
+  <circle cx="${cx}" cy="${cy + 12}" r="9" fill="${filled ? "#fff" : INK}"/>
+  <rect x="${cx - 3.5}" y="${cy + 14}" width="7" height="24" rx="3.5" fill="${filled ? "#fff" : INK}"/>`;
+
+const refreshBadge = (cx, cy) => `
+  <circle cx="${cx}" cy="${cy}" r="20" fill="${CARD}" stroke="${BLUE}" stroke-width="2.5"/>
+  <path d="M ${cx + 9} ${cy - 5} A 10 10 0 1 0 ${cx + 9} ${cy + 6}" fill="none" stroke="${BLUE}"
+        stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M ${cx + 4} ${cy - 9} L ${cx + 10} ${cy - 5} L ${cx + 13} ${cy - 12}" fill="none" stroke="${BLUE}"
+        stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const locksScene = `
+  <ellipse cx="770" cy="320" rx="118" ry="112" fill="${COOL}" opacity="0.6"/>
+  <ellipse cx="1036" cy="320" rx="118" ry="112" fill="${WARM}" opacity="0.6"/>
+  ${divider(902)}
+  ${padlock(770, 318, true)}
+  ${refreshBadge(818, 372)}
+  <text x="770" y="428" text-anchor="middle" fill="${INK}" font-family="${FONT}" font-size="20" font-weight="800" letter-spacing="2">HTTPS</text>
+  ${padlock(1040, 318, false)}
+  <circle cx="964" cy="236" r="11" fill="${INK}"/>
+  <path d="M 946 272 C 946 254, 982 254, 982 272 Z" fill="${INK}"/>
+  <path d="M 986 262 C 1006 262, 1012 268, 1016 280" fill="none" stroke="${BLUE}" stroke-width="2.5"
+        stroke-dasharray="5 6"/>
+  <path d="M 1009 276 L 1017 283 L 1021 273" fill="none" stroke="${BLUE}" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1040" y="428" text-anchor="middle" fill="${INK}" font-family="${FONT}" font-size="20" font-weight="800" letter-spacing="2">CRYPTO</text>`;
+
 const cards = [
   {
     slug: "mental-offloading",
@@ -300,6 +333,15 @@ const cards = [
     eyebrow: "SECOND BRAINS",
     lines: ["Your second", "brain is just", "a wiki."],
     scene: secondBrainScene
+  },
+  {
+    slug: "is-crypto-quantum-safe",
+    file: "is-crypto-quantum-safe.png",
+    eyebrow: "QUANTUM &amp; CRYPTO",
+    lines: ["The internet", "changes its locks.", "Crypto waits", "for you."],
+    size: 56,
+    gap: 66,
+    scene: locksScene
   }
 ];
 
